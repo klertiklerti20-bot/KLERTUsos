@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>.клерти // DEMO HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #06050d;
+      --bg-1: #0c0a1a;
+      --bg-2: #15102b;
+      --card: rgba(23, 18, 45, 0.92);
+      --card-2: rgba(33, 25, 62, 0.96);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(139, 92, 246, 0.48);
+      --text: #f5f3ff;
+      --muted: #a69ec9;
+      --accent: #7c5cff;
+      --accent-2: #a855f7;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(124, 92, 255, 0.25), transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.14), transparent 38%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 8px rgba(186, 230, 253, 0.45);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      100% {
+        transform: translate3d(var(--drift, 18px), 106vh, 0);
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 12px 96px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 20px;
+      background: rgba(20, 15, 40, 0.94);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 55%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      white-space: nowrap;
+    }
+
+    .online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .balance-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .top-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .top-btn.accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .banner {
+      position: relative;
+      border-radius: 22px;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 88% 24%, rgba(56, 189, 248, 0.24), transparent 42%),
+        linear-gradient(135deg, rgba(88, 28, 135, 0.68), rgba(30, 27, 75, 0.94));
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .season-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #e0f2fe;
+      margin-bottom: 8px;
+    }
+
+    .banner h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .banner p {
+      margin: 0 0 12px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #ddd6fe;
+      max-width: 84%;
+    }
+
+    .banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .banner-tree {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      font-size: 44px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      user-select: none;
+    }
+
+    .live-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .live-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 2px 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .game-card {
+      position: relative;
+      text-align: left;
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(40, 28, 76, 0.94), rgba(18, 14, 36, 0.96));
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .game-card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .game-card.wide {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .playing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-size: 9px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .game-icon {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .game-name {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .game-desc {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .panel {
+      border-radius: 20px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .case-box {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .case-box.ny {
+      background: linear-gradient(150deg, rgba(56, 189, 248, 0.16), rgba(124, 92, 255, 0.16));
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #161103;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(124, 92, 255, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .mine-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mine-cell.safe {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .mine-cell.boom {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .inv-item {
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 10px;
+    }
+
+    .inv-item.vip {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px;
+      border-radius: 20px;
+      background: rgba(16, 12, 34, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 7px 4px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      background: rgba(124, 92, 255, 0.24);
+      color: #fff;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #140f02;
+      font-size: 8px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 3, 10, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 84vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 16px;
+      background: #140f29;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      line-height: 1.45;
+      margin: 8px 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <div class="app" id="appRoot">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand">.клерти</div>
+        <div class="online-pill"><span class="online-dot"></span><span id="onlineCount">758</span></div>
+      </div>
+      <div class="top-actions">
+        <div class="balance-chip">★ <span id="balanceVal">1000</span></div>
+        <button class="top-btn accent" id="topBonusBtn">+500</button>
+        <button class="top-btn" id="soundToggleBtn" title="Звук">🔊</button>
+      </div>
+    </header>
+
+    <section class="banner">
+      <div class="season-tag">🎄 НОВОРІЧНА ОБНОВА • СНІЖНИЙ СЕЗОН</div>
+      <h1>ЗИМОВИЙ ТУРНІР</h1>
+      <p>3 000 демо-NFT на 3 млн ★ • З Новим роком у .клерти!</p>
+      <button class="banner-btn" id="openEventBtn">До турніру &gt;</button>
+      <div class="banner-tree">🎄</div>
+    </section>
+
+    <div class="live-strip" id="liveStrip">
+      <div class="live-badge">● LIVE</div>
+      <div class="live-item">🧁 @klerty ★ 85</div>
+      <div class="live-item">🍄 Максим ★ 210</div>
+      <div class="live-item">🧸 Сніговик ★ 340</div>
+    </div>
+
+    <main id="viewContainer"></main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="games"><span>🎮</span><span>Ігри</span></button>
+    <button class="nav-btn" data-tab="cases"><span class="nav-badge">Безкоштовно</span><span>📦</span><span>Кейси</span></button>
+    <button class="nav-btn" data-tab="tasks"><span>✅</span><span>Завдання</span></button>
+    <button class="nav-btn" data-tab="bonuses"><span>🎁</span><span>Бонуси</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "klerti_demo_hub_v2";
+
+      function cloneDefault() {
+        return {
+          balance: 1000,
+          online: 758,
+          soundEnabled: true,
+          activeTab: "games",
+          lastDailyClaim: 0,
+          tasksClaimed: [],
+          inventory: [
+            { id: "init_1", name: "Снігова Шапка", value: 120, rarity: "Common", vip: false },
+            { id: "init_2", name: "Кришталева Зірка", value: 280, rarity: "Rare", vip: false },
+            { id: "init_3", name: "Золотий Олень", value: 650, rarity: "VIP NFT", vip: true }
+          ],
+          stats: {
+            spins: 0,
+            wins: 0,
+            totalWon: 0
+          }
+        };
+      }
+
+      function loadState() {
+        const base = cloneDefault();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return base;
+          return {
+            ...base,
+            ...parsed,
+            balance: Number.isFinite(Number(parsed.balance)) ? Number(parsed.balance) : base.balance,
+            online: Number.isFinite(Number(parsed.online)) ? Number(parsed.online) : base.online,
+            inventory: Array.isArray(parsed.inventory) ? parsed.inventory : base.inventory,
+            tasksClaimed: Array.isArray(parsed.tasksClaimed) ? parsed.tasksClaimed : [],
+            stats: { ...base.stats, ...(parsed.stats && typeof parsed.stats === "object" ? parsed.stats : {}) }
+          };
+        } catch (e) {
+          return base;
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Web Audio sound effects synthesizer
+      const SoundFX = (() => {
+        let ctx = null;
+        function ensureCtx() {
+          if (!state.soundEnabled) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!ctx) ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume().catch(function () {});
+          return ctx;
+        }
+        function tone(freq, duration, type, gainVal) {
+          const c = ensureCtx();
+          if (!c) return;
+          try {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type || "triangle";
+            osc.frequency.setValueAtTime(freq, c.currentTime);
+            gain.gain.setValueAtTime(gainVal || 0.07, c.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start();
+            osc.stop(c.currentTime + duration);
+          } catch (e) {}
+        }
+        return {
+          click: function () { tone(520, 0.05, "triangle", 0.05); },
+          tick: function () { tone(780, 0.03, "square", 0.03); },
+          win: function () {
+            tone(587, 0.09, "triangle", 0.08);
+            setTimeout(function () { tone(880, 0.14, "triangle", 0.08); }, 80);
+          },
+          lose: function () { tone(210, 0.16, "sawtooth", 0.06); }
+        };
+      })();
+
+      const GAMES = [
+        { id: "roulette", icon: "🎰", name: "Рулетка", desc: "Стрічка NFT подарунків", players: 156 },
+        { id: "upgrade", icon: "⚡", name: "Апгрейд", desc: "Колесо шансу ×1.5–×8", players: 145 },
+        { id: "cow", icon: "🐮", name: "Корова", desc: "Зимовий фарм зірок", players: 112 },
+        { id: "crash", icon: "🚀", name: "Множник", desc: "Забери ікси до зльоту", players: 128 },
+        { id: "mines", icon: "💣", name: "Міни", desc: "Поле 5×5 та швидкий забір", players: 94 },
+        { id: "wheel", icon: "🎡", desc: "Бонусне колесо ×0–×3", players: 78 },
+        { id: "battle", icon: "⚔️", name: "Кейс-Батл", desc: "1v1 дуель проти бота", players: 45 }
+      ];
+
+      const CASES = [
+        {
+          id: "free_snow",
+          title: "Сніговий (Безкоштовно)",
+          price: 0,
+          ny: true,
+          drops: [
+            { name: "Снігова Шапка", value: 90, rarity: "Common", vip: false },
+            { name: "Мандарин 🍊", value: 140, rarity: "Common", vip: false },
+            {
